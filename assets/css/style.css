@@ -1,12 +1,72 @@
-body {
-  font-family: 'Inter', system-ui, sans-serif;
+/* ===============================
+   BASE
+================================ */
+
+* {
+  box-sizing: border-box;
 }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #f9fafb;
+  color: #111827;
+}
+
+/* ===============================
+   NAVBAR
+================================ */
+
+.navbar {
+  background-color: #ffffff;
+  z-index: 1050;
+  padding: 15px 0;
+}
+
+.navbar-brand {
+  font-weight: 700;
+}
+
+.navbar-nav .nav-link {
+  color: #111827 !important;
+  font-weight: 500;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #2563eb !important;
+}
+
+/* espace sous navbar fixed */
+body::before {
+  content: "";
+  display: block;
+  height: 90px;
+}
+
+/* ===============================
+   HERO
+================================ */
 
 .hero {
   background: linear-gradient(120deg, #1e3a8a, #14b8a6);
   color: white;
   padding: 120px 0;
+  text-align: center;
+  position: relative;
+  z-index: 1;
 }
+
+.hero h1 {
+  font-weight: 800;
+}
+
+.hero p {
+  opacity: 0.95;
+}
+
+/* ===============================
+   TITRES
+================================ */
 
 .section-title {
   font-weight: 700;
@@ -17,17 +77,8 @@ body {
   color: #6b7280;
 }
 
-.card-hover {
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.card-hover:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(0,0,0,.1);
-}
-
 /* ===============================
-   SERVICES SECTION – PREMIUM UI
+   SERVICE CARD (UTILISÉ PARTOUT)
 ================================ */
 
 .service-card {
@@ -37,22 +88,23 @@ body {
   text-align: center;
   border: 1px solid #e5e7eb;
   position: relative;
-  overflow: hidden;
-  transition: all 0.35s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 2;
 }
 
-/* Gradient glow on hover */
+/* décor uniquement — NE BLOQUE PAS */
 .service-card::before {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     135deg,
-    rgba(37, 99, 235, 0.08),
-    rgba(20, 184, 166, 0.08)
+    rgba(37, 99, 235, 0.06),
+    rgba(20, 184, 166, 0.06)
   );
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
+  pointer-events: none; /* 🔒 CRITIQUE */
 }
 
 .service-card:hover::before {
@@ -60,12 +112,15 @@ body {
 }
 
 .service-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
   border-color: #2563eb;
 }
 
-/* ICON */
+/* ===============================
+   ICÔNES
+================================ */
+
 .service-icon {
   width: 64px;
   height: 64px;
@@ -76,8 +131,6 @@ body {
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  position: relative;
-  z-index: 1;
 }
 
 .service-icon svg {
@@ -85,17 +138,240 @@ body {
   height: 30px;
 }
 
-/* TEXT */
+/* ===============================
+   TEXTE CARDS
+================================ */
+
 .service-title {
   font-weight: 700;
   margin-bottom: 10px;
-  position: relative;
-  z-index: 1;
 }
 
 .service-desc {
   font-size: 0.95rem;
   color: #6b7280;
+}
+
+/* ===============================
+   FORMULAIRE (ULTRA SAFE)
+================================ */
+
+/* jamais de blocage de clic */
+form,
+input,
+select,
+textarea,
+button {
   position: relative;
-  z-index: 1;
+  z-index: 5;
+}
+
+/* champs */
+input.form-control,
+select.form-select,
+textarea.form-control {
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+/* bouton */
+button.btn-primary {
+  padding: 12px 30px;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+/* ===============================
+   SECTIONS
+================================ */
+
+section {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===============================
+   AOS — CONFIGURATION SÛRE
+================================ */
+
+/* animations OK mais jamais bloquantes */
+[data-aos] {
+  pointer-events: none;
+}
+
+/* éléments interactifs toujours cliquables */
+[data-aos] form,
+[data-aos] input,
+[data-aos] select,
+[data-aos] textarea,
+[data-aos] button {
+  pointer-events: auto;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+
+footer {
+  background: #111827;
+  color: #ffffff;
+}
+
+/* ===============================
+   FORM CARD (SAFE)
+================================ */
+
+
+
+/* ===============================
+   FORMULAIRE PREMIUM
+================================ */
+
+.form-card-premium {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 45px 40px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+/* Titres */
+.form-card-premium h3 {
+  color: #111827;
+}
+
+.form-card-premium p {
+  font-size: 0.95rem;
+}
+
+/* Labels */
+.form-card-premium .form-label {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+/* Inputs */
+.form-card-premium .form-control,
+.form-card-premium .form-select {
+  border-radius: 14px;
+  padding: 12px 15px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+}
+
+.form-card-premium .form-control:focus,
+.form-card-premium .form-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+/* Bouton */
+.form-card-premium .btn-primary {
+  border-radius: 30px;
+  font-weight: 600;
+  padding: 12px 40px;
+}
+
+/* ===============================
+   ADMIN LOGIN – PREMIUM UI
+================================ */
+
+.admin-login-body {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #1e3a8a, #14b8a6);
+}
+
+.admin-login-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* LEFT BRAND */
+.admin-login-left {
+  flex: 1;
+  color: #ffffff;
+  padding: 60px;
+  align-items: center;
+}
+
+.admin-brand h1 {
+  font-size: 2.5rem;
+}
+
+.admin-brand p {
+  font-size: 1.05rem;
+}
+
+.admin-stats {
+  display: flex;
+  gap: 30px;
+}
+
+.admin-stats div {
+  text-align: center;
+}
+
+.admin-stats strong {
+  font-size: 1.8rem;
+  display: block;
+}
+
+/* RIGHT FORM */
+.admin-login-right {
+  flex: 1;
+  background: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-login-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 35px;
+  border-radius: 24px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.15);
+}
+
+.admin-icon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, #2563eb, #14b8a6);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.admin-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* Inputs */
+.admin-login-card .form-control {
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.admin-login-card .form-control:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 0.2rem rgba(37,99,235,.15);
+}
+
+/* Button */
+.admin-login-card .btn-primary {
+  border-radius: 30px;
+  font-weight: 600;
 }

@@ -1,113 +1,113 @@
 <?php include('../includes/header.php'); ?>
 
-<!-- HERO -->
-<section class="contact-hero py-5 text-center">
-    <div class="container">
-        <p class="text-uppercase text-primary fw-semibold small">Contact</p>
-        <h1 class="fw-bold">Parlons de Votre Projet</h1>
-        <p class="text-muted mt-3">
-            Notre équipe est disponible pour répondre à toutes vos questions
-            et vous accompagner dans votre projet d’études en Tunisie.
-        </p>
-    </div>
+<!-- HERO (SANS AOS) -->
+<section class="hero text-center">
+  <div class="container">
+    <h1 class="display-5 fw-bold">Candidature & Contact</h1>
+    <p class="lead mt-4">
+      Parlez-nous de votre projet et commencez votre parcours avec IdyGo.
+    </p>
+  </div>
 </section>
 
-<!-- CONTACT METHODS -->
-<section class="bg-primary py-4">
-    <div class="container">
-        <div class="row g-3 text-white">
-            <div class="col-md-3">
-                <a href="https://wa.me/22363779181" class="contact-method d-flex gap-3 text-white text-decoration-none">
-                    <strong>WhatsApp</strong><br>+223 63 77 91 81
-                </a>
-            </div>
-            <div class="col-md-3">
-                <a href="https://wa.me/22372705282" class="contact-method d-flex gap-3 text-white text-decoration-none">
-                    <strong>WhatsApp 2</strong><br>+223 72 70 52 82
-                </a>
-            </div>
-            <div class="col-md-3">
-                <a href="tel:+21653395712" class="contact-method d-flex gap-3 text-white text-decoration-none">
-                    <strong>Téléphone</strong><br>+216 53 39 57 12
-                </a>
-            </div>
-            <div class="col-md-3">
-                <a href="mailto:idygo2025@gmail.com" class="contact-method d-flex gap-3 text-white text-decoration-none">
-                    <strong>Email</strong><br>idygo2025@gmail.com
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- FORM -->
+<!-- FORMULAIRE (AOS UNIQUEMENT SUR LE CONTENEUR) -->
 <section class="py-5">
-    <div class="container">
-        <div class="row g-5">
-            <div class="col-lg-6">
-                <div class="form-card">
-                    <h3 class="fw-bold mb-4">Envoyez-nous un message</h3>
+  <div class="container" data-aos="fade-up">
 
-                    <div id="successBox" class="d-none text-center">
-                        <h4 class="text-success">Message envoyé !</h4>
-                        <p>Notre équipe vous contactera rapidement.</p>
-                    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
 
-                    <form id="contactForm" method="POST" action="../scripts/contact_process.php">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <input name="firstName" class="form-control" placeholder="Prénom" required>
-                            </div>
-                            <div class="col-md-6">
-                                <input name="lastName" class="form-control" placeholder="Nom" required>
-                            </div>
-                            <div class="col-12">
-                                <input type="email" name="email" class="form-control" placeholder="Email" required>
-                            </div>
-                            <div class="col-12">
-                                <input name="phone" class="form-control" placeholder="Téléphone WhatsApp" required>
-                            </div>
-                            <div class="col-12">
-                                <select name="country" class="form-select" required>
-                                    <option value="">Pays</option>
-                                    <option>Mali</option><option>Sénégal</option><option>Guinée</option>
-                                    <option>Côte d'Ivoire</option><option>Burkina Faso</option>
-                                </select>
-                            </div>
-                            <div class="col-12">
-                                <select name="service" class="form-select" required>
-                                    <option value="">Service souhaité</option>
-                                    <option>Inscription Universitaire</option>
-                                    <option>Visa & Documents</option>
-                                    <option>Hébergement</option>
-                                    <option>Pack Complet</option>
-                                </select>
-                            </div>
-                            <div class="col-12">
-                                <textarea name="message" class="form-control" rows="4" placeholder="Votre message" required></textarea>
-                            </div>
-                            <div class="col-12">
-                                <button class="btn btn-primary w-100">Envoyer le message</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
+        <?php if (isset($_GET['success'])): ?>
+          <div class="alert alert-success text-center mb-4">
+            ✅ Votre candidature a été envoyée avec succès.
+          </div>
+        <?php endif; ?>
 
-            <!-- INFO -->
-            <div class="col-lg-6">
-                <div class="info-card">
-                    <h4 class="fw-bold">Informations utiles</h4>
-                    <p class="mt-3"><strong>Horaires :</strong><br>
-                        Lun–Sam : 8h–20h<br>Dimanche : 10h–18h
-                    </p>
-                    <p><strong>Zones couvertes :</strong><br>
-                        Afrique francophone → Tunisie
-                    </p>
-                </div>
-            </div>
-        </div>
+<div class="form-card form-card-premium">
+
+  <div class="text-center mb-4">
+    <h3 class="fw-bold mb-2">Parlez-nous de votre projet</h3>
+    <p class="text-muted">
+      Remplissez ce formulaire, un conseiller IdyGo vous contactera rapidement.
+    </p>
+  </div>
+
+  <form method="post" action="../scripts/contact_process.php">
+
+    <div class="row g-4">
+
+      <div class="col-md-6">
+        <label class="form-label">Prénom</label>
+        <input type="text" name="firstName" class="form-control" placeholder="Ex: Idrissa" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Nom</label>
+        <input type="text" name="lastName" class="form-control" placeholder="Ex: Keita" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Adresse Email</label>
+        <input type="email" name="email" class="form-control" placeholder="exemple@email.com" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Téléphone WhatsApp</label>
+        <input type="tel" name="phone" class="form-control" placeholder="+223 xx xx xx xx" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Pays</label>
+        <select name="country" class="form-select" required>
+          <option value="">Sélectionnez votre pays</option>
+          <option>Mali</option>
+          <option>Sénégal</option>
+          <option>Guinée</option>
+          <option>Côte d’Ivoire</option>
+          <option>Burkina Faso</option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Service souhaité</label>
+        <select name="service" class="form-select" required>
+          <option value="">Choisissez un service</option>
+          <option>Inscription Universitaire</option>
+          <option>Visa & Documents</option>
+          <option>Hébergement</option>
+          <option>Pack Complet</option>
+        </select>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Votre message</label>
+        <textarea
+          name="message"
+          class="form-control"
+          rows="4"
+          placeholder="Décrivez votre projet d’études, votre niveau, vos questions…"
+          required
+        ></textarea>
+      </div>
+
+      <div class="col-12 text-center mt-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+          Envoyer ma candidature
+        </button>
+      </div>
+
     </div>
+
+  </form>
+
+</div>
+
+        <!-- ✅ FIN FORM CARD -->
+
+      </div>
+    </div>
+
+  </div>
 </section>
 
 <?php include('../includes/footer.php'); ?>

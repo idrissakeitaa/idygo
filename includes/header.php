@@ -8,40 +8,57 @@
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Flowbite -->
-  <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet">
-
   <!-- AOS -->
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
-  <!-- Lucide Icons -->
+  <!-- Lucide -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="/idygo/assets/css/style.css">
+
+  <!-- HARD FIX NAVBAR -->
+  <style>
+    .navbar-nav .nav-link {
+      color: #111827 !important;
+      font-weight: 500;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #2563eb !important;
+    }
+  </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
   <div class="container">
-    <a class="navbar-brand fw-bold text-primary" href="index.php">IdyGo</a>
+    <a class="navbar-brand fw-bold text-primary" href="/idygo/public/index.php">IdyGo</a>
 
-    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#idygoNav">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#idygoNav">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="idygoNav">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="index.php">Accueil</a></li>
-        <li class="nav-item"><a class="nav-link" href="services.php">Services</a></li>
-        <li class="nav-item"><a class="nav-link" href="pourquoi-idygo.php">Pourquoi IdyGo</a></li>
-        <li class="nav-item"><a class="nav-link" href="etapes.php">Étapes</a></li>
-        <li class="nav-item ms-lg-3">
-          <a class="btn btn-primary" href="contact.php">Candidature</a>
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+        <li class="nav-item">
+          <a class="nav-link" href="/idygo/public/index.php">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/idygo/public/services.php">Services</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/idygo/public/pourquoi-idygo.php">Pourquoi IdyGo</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/idygo/public/etapes.php">Étapes</a>
+        </li>
+        <li class="nav-item ms-lg-2">
+          <a class="btn btn-primary px-4" href="/idygo/public/contact.php">Candidature</a>
         </li>
       </ul>
     </div>
   </div>
 </nav>
 
-<div style="height:80px"></div>
+<div style="height:90px"></div>
+

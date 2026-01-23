@@ -1,80 +1,113 @@
 <?php
-require_once('../scripts/auth.php');
-require_once('../config/db.php');
-
-if (!isAdminLoggedIn()) {
-    header('Location: index.php');
-    exit;
-}
-
-$total = $pdo->query("SELECT COUNT(*) FROM applications")->fetchColumn();
-$pending = $pdo->query("SELECT COUNT(*) FROM applications WHERE status='pending'")->fetchColumn();
-$approved = $pdo->query("SELECT COUNT(*) FROM applications WHERE status='approved'")->fetchColumn();
-$rejected = $pdo->query("SELECT COUNT(*) FROM applications WHERE status='rejected'")->fetchColumn();
+// Ici plus tard tu mettras les vraies stats depuis la BDD
+$total = 5;
+$pending = 1;
+$approved = 3;
+$rejected = 1;
 ?>
 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Admin IdyGo</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <title>Admin – Tableau de bord</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/idygo/assets/css/custom.css">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS Admin -->
+  <link rel="stylesheet" href="/idygo/assets/css/admin.css">
 </head>
+
 <body>
 
-<div class="container-fluid">
-    <div class="row">
+<div class="admin-layout">
 
-        <!-- SIDEBAR -->
-        <aside class="col-md-2 sidebar">
-            <h4 class="text-white text-center mb-4">IdyGo Admin</h4>
-            <a class="active" href="dashboard.php">Dashboard</a>
-            <a href="applications.php">Candidatures</a>
-            <a href="logout.php">Déconnexion</a>
-        </aside>
+  <?php include 'sidebar.php'; ?>
 
-        <!-- CONTENT -->
-        <main class="col-md-10 p-5">
+  <main class="admin-content">
 
-            <h2 class="mb-4">Tableau de bord</h2>
+    <h1 class="page-title">Tableau de bord</h1>
+    <p class="page-subtitle">
+      Bienvenue dans votre espace d'administration IdyGo
+    </p>
 
-            <div class="row g-4 mb-5">
-                <div class="col-md-3">
-                    <div class="stat-card">
-                        <h6>Total</h6>
-                        <h2><?= $total ?></h2>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="stat-card">
-                        <h6>En attente</h6>
-                        <h2><?= $pending ?></h2>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="stat-card">
-                        <h6>Approuvées</h6>
-                        <h2><?= $approved ?></h2>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="stat-card">
-                        <h6>Refusées</h6>
-                        <h2><?= $rejected ?></h2>
-                    </div>
-                </div>
-            </div>
+    <!-- STATS -->
+    <div class="stats-grid">
 
-            <a href="applications.php" class="btn btn-accent">
-                Voir toutes les candidatures
-            </a>
+      <div class="stat-card">
+        <p>Total Candidatures</p>
+        <h3><?= $total ?></h3>
+      </div>
 
-        </main>
+      <div class="stat-card warning">
+        <p>En attente</p>
+        <h3><?= $pending ?></h3>
+      </div>
+
+      <div class="stat-card success">
+        <p>Approuvées</p>
+        <h3><?= $approved ?></h3>
+      </div>
+
+      <div class="stat-card danger">
+        <p>Refusées</p>
+        <h3><?= $rejected ?></h3>
+      </div>
+
     </div>
+
+    <!-- TABLE -->
+    <div class="table-card mt-4">
+      <div class="table-header">
+        <div>
+          <h4>Candidatures récentes</h4>
+          <small>Les dernières demandes reçues</small>
+        </div>
+        <a href="applications.php" class="btn btn-outline-primary btn-sm">
+          Voir tout →
+        </a>
+      </div>
+
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Pays</th>
+            <th>Service</th>
+            <th>Statut</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Jean Mamadou Samake</strong></td>
+            <td>Mali</td>
+            <td>Inscription</td>
+            <td><span class="badge success">Approuvée</span></td>
+            <td>18/01/2026</td>
+          </tr>
+          <tr>
+            <td><strong>Idrissa Keita</strong></td>
+            <td>Mali</td>
+            <td>Inscription</td>
+            <td><span class="badge success">Approuvée</span></td>
+            <td>18/01/2026</td>
+          </tr>
+          <tr>
+            <td><strong>Mamadou Diallo</strong></td>
+            <td>Sénégal</td>
+            <td>Inscription Universitaire</td>
+            <td><span class="badge danger">Refusée</span></td>
+            <td>15/01/2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
 </div>
 
 </body>
